@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi San Valentin ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(180deg, #8B0000, #B22222, #FF4D4D);
+        color: white;
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    header {
+        padding: 40px 20px 10px;
+    }
+
+    h1 {
+        font-size: 3em;
+        margin-bottom: 10px;
+        animation: latido 1.5s infinite;
+    }
+
+    @keyframes latido {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.08); }
+        100% { transform: scale(1); }
+    }
+
+    .mensaje {
+        font-size: 1.3em;
+        max-width: 600px;
+        margin: auto;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        backdrop-filter: blur(5px);
+    }
+
+    .flores, .fresas {
+        font-size: 2.5em;
+        margin: 20px 0;
+    }
+
+    button {
+        margin-top: 25px;
+        padding: 12px 25px;
+        font-size: 1em;
+        border: none;
+        border-radius: 25px;
+        background-color: #ff1a1a;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #ff4d4d;
+        transform: scale(1.05);
+    }
+
+    footer {
+        margin-top: 50px;
+        padding: 20px;
+        font-size: 0.9em;
+        opacity: 0.8;
+    }
+
+    /* Corazones flotando */
+    .corazon {
+        position: fixed;
+        top: -10px;
+        font-size: 20px;
+        animation: caer linear infinite;
+        color: #ffcccc;
+        z-index: 0;
+    }
+
+    @keyframes caer {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Para mi San Valentin  ❤️</h1>
+    <p>Este es nuestro primer San valentin, y para esta ocacion empezaré con este detalle...</p>
+</header>
+
+<div class="flores">🌷 🌷 🌷</div>
+
+<div class="mensaje">
+    <p>
+        Omi, entre todos los colores del mundo, el rojo siempre me recordará a ti:<br/> 
+        intenso, dulce, lleno de vida, ese tono tan especial que recae en tus labios y que cuando el dia te saluda se puede persivir como reace en tu mejilla .  
+    </p>
+    <p>
+        Como las fresas, traes dulzura a mis días.<br/>  
+        Yo que solia contemplar las estrellas ahora tengo la mas brillante de todas!
+    </p>
+    <p>
+        Este pequeño recordatorio puede ser momentaneo para ti, pero siempre voy a querer demostrarte lo mucho que te amo, y el cariño que llevo dentro es infinito.
+    </p>
+
+    <button onclick="mostrarSorpresa()">Estas lista para tus sorpresas vida? 💝</button>
+
+    <p id="sorpresa" style="margin-top:15px; font-weight:bold;"></p>
+</div>
+
+<div class="fresas">🍓 🍓 🍓</div>
+
+<footer>
+    Hecho con mucho amor para mi futura esposa.
+</footer>
+
+<script>
+function mostrarSorpresa() {
+    document.getElementById("sorpresa").innerHTML = "Bby ¿quieres ser mi San Valentín hoy y todos los días? ❤️ ";
+}
+
+// Crear corazones cayendo
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "❤";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 5000);
+}
+
+setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
